@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Christmas, Easton Benedict — Aussie La-Loreau</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: 'var(--bg-paper)',
+            'paper-deep': 'var(--bg-paper-deep)',
+            'photo-mount': 'var(--bg-photo-mount)',
+            ink: 'var(--text-ink)',
+            oxblood: 'var(--accent-oxblood)',
+            taupe: 'var(--text-taupe)',
+            rule: 'var(--border-rule)',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root,
+    html[data-theme="light"] {
+      color-scheme: light;
+      --bg-paper: #F4EFE6;
+      --bg-paper-deep: #ECE5D8;
+      --bg-sheet: rgba(244, 239, 230, 0.95);
+      --bg-photo-mount: #FAF7F2;
+      --bg-tape: rgba(227, 217, 198, 0.72);
+      --border-tape: rgba(155, 142, 122, 0.35);
+      --text-ink: #1B2E26;
+      --text-taupe: #6B6258;
+      --accent-oxblood: #7A2E2E;
+      --border-rule: #D5CCB8;
+      --crop-mark: #9E9484;
+      --photo-shadow: rgba(27, 46, 38, 0.25);
+      --grain-opacity: 0.045;
+      --snow-color: 255, 252, 245;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg-paper: #111714;
+      --bg-paper-deep: #1A231E;
+      --bg-sheet: rgba(22, 30, 26, 0.95);
+      --bg-photo-mount: #1D2722;
+      --bg-tape: rgba(122, 112, 96, 0.42);
+      --border-tape: rgba(215, 204, 184, 0.22);
+      --text-ink: #EAE4D7;
+      --text-taupe: #A89F91;
+      --accent-oxblood: #C96A6A;
+      --border-rule: #2E3B34;
+      --crop-mark: #5F6E65;
+      --photo-shadow: rgba(0, 0, 0, 0.55);
+      --grain-opacity: 0.06;
+      --snow-color: 234, 228, 215;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-paper);
+      color: var(--text-ink);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    /* Subtle archival paper grain overlay */
+    .paper-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      opacity: var(--grain-opacity);
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Editorial sheet crop marks */
+    .sheet-frame {
+      position: relative;
+      background-color: var(--bg-sheet);
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+
+    .crop-mark {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      pointer-events: none;
+      border-color: var(--crop-mark);
+    }
+
+    .crop-tl { top: -1px; left: -1px; border-top: 1px solid; border-left: 1px solid; }
+    .crop-tr { top: -1px; right: -1px; border-top: 1px solid; border-right: 1px solid; }
+    .crop-bl { bottom: -1px; left: -1px; border-bottom: 1px solid; border-left: 1px solid; }
+    .crop-br { bottom: -1px; right: -1px; border-bottom: 1px solid; border-right: 1px solid; }
+
+    /* Translucent masking tape effect */
+    .masking-tape {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%) rotate(2.2deg);
+      width: 96px;
+      height: 24px;
+      background: var(--bg-tape);
+      border-left: 1px dashed var(--border-tape);
+      border-right: 1px dashed var(--border-tape);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    /* Tactile printed photo frame */
+    .photo-card {
+      transform: rotate(-1.5deg);
+      transition: transform 0.35s ease, box-shadow 0.35s ease, background-color 0.35s ease, border-color 0.35s ease;
+      box-shadow: 0 10px 26px -16px var(--photo-shadow);
+    }
+
+    .photo-card:hover {
+      transform: rotate(-0.6deg);
+    }
+
+    /* Gentle fade-in on load */
+    @keyframes editorialFade {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fade-in {
+      animation: editorialFade 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .fade-in-delay {
+      animation: editorialFade 1s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+    }
+
+    /* Minimal canvas snowfall */
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 30;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    #snow-canvas.is-active {
+      opacity: 1;
+    }
+
+    /* Subtle circular postmark */
+    .postmark {
+      transform: rotate(-8deg);
+      opacity: 0.82;
+    }
+
+    /* Print styling for clean card export */
+    @media print {
+      @page {
+        margin: 12mm;
+        size: auto;
+      }
+
+      body {
+        background: #F4EFE6 !important;
+        color: #1B2E26 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .no-print,
+      #snow-canvas,
+      .paper-grain {
+        display: none !important;
+      }
+
+      .print-sheet {
+        margin: 0 !important;
+        padding: 20px !important;
+        background: #F4EFE6 !important;
+        border: 1px solid #D5CCB8 !important;
+        box-shadow: none !important;
+      }
+
+      .photo-card {
+        background: #FAF7F2 !important;
+        transform: rotate(-1.5deg) !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-paper text-ink selection:bg-oxblood selection:text-paper">
+  <!-- Subtle SVG paper grain overlay -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Minimal optional falling snow canvas -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Main Editorial Container -->
+  <main class="relative z-10 min-h-screen flex items-center justify-center px-4 py-8 sm:px-8 sm:py-12 md:py-16">
+    <div class="sheet-frame print-sheet w-full max-w-5xl border border-rule px-6 py-7 sm:px-10 sm:py-10 md:px-14 md:py-12 fade-in">
+      <!-- Corner crop marks like a printed stationery sheet -->
+      <span class="crop-mark crop-tl" aria-hidden="true"></span>
+      <span class="crop-mark crop-tr" aria-hidden="true"></span>
+      <span class="crop-mark crop-bl" aria-hidden="true"></span>
+      <span class="crop-mark crop-br" aria-hidden="true"></span>
+
+      <!-- Top Bar Metadata -->
+      <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-5 border-b border-rule font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-taupe">
+        <div class="flex items-center gap-3">
+          <span class="inline-block w-1.5 h-1.5 bg-oxblood" aria-hidden="true"></span>
+          <span>EDISI NATAL 2026</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4 sm:gap-5">
+          <span>25 DESEMBER 2026</span>
+          <button
+            id="music-toggle"
+            type="button"
+            class="no-print inline-flex items-center gap-1.5 text-taupe hover:text-ink transition-colors border-b border-transparent hover:border-ink pb-0.5 cursor-pointer"
+            aria-pressed="false"
+          >
+            <span>MUSIK:</span>
+            <span id="music-state" class="text-ink font-medium">OFF</span>
+          </button>
+          <button
+            id="theme-toggle"
+            type="button"
+            class="no-print inline-flex items-center gap-1.5 text-taupe hover:text-ink transition-colors border-b border-transparent hover:border-ink pb-0.5 cursor-pointer"
+            aria-pressed="false"
+          >
+            <span>TEMA:</span>
+            <span id="theme-state" class="text-ink font-medium">LIGHT</span>
+          </button>
+          <button
+            id="snow-toggle"
+            type="button"
+            class="no-print inline-flex items-center gap-1.5 text-taupe hover:text-ink transition-colors border-b border-transparent hover:border-ink pb-0.5 cursor-pointer"
+            aria-pressed="false"
+          >
+            <span>SALJU:</span>
+            <span id="snow-state" class="text-ink font-medium">OFF</span>
+          </button>
+          <button
+            id="print-btn"
+            type="button"
+            class="no-print inline-flex items-center gap-1.5 text-oxblood hover:text-ink transition-colors border-b border-transparent hover:border-ink pb-0.5 cursor-pointer"
+          >
+            <span>CETAK KARTU</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Two-Column Asymmetric Editorial Body -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 pt-10 sm:pt-12 md:pt-14 items-start">
+        <!-- Left Column: Locked Printed Photo Frame (Edited in Code Only) -->
+        <div class="lg:col-span-5 flex flex-col items-center fade-in-delay">
+          <figure class="photo-card relative w-full max-w-sm bg-photo-mount border border-rule p-3.5 sm:p-4 pb-5 m-0">
+            <!-- Masking tape piece -->
+            <div class="masking-tape" aria-hidden="true"></div>
+
+            <!-- Read-only Photo Frame -->
+            <div
+              id="photo-slot"
+              class="relative aspect-[4/5] w-full overflow-hidden border border-rule bg-paper-deep/70 flex items-center justify-center select-none"
+            >
+              <!-- Fallback Placeholder (shown only if EMBEDDED_PHOTO_SRC is empty or failed to load) -->
+              <div id="photo-placeholder" class="px-6 text-center flex flex-col items-center justify-center gap-3">
+                <svg class="w-7 h-7 text-taupe/70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="14" />
+                  <circle cx="8.5" cy="10" r="1.5" />
+                  <path d="M21 16l-5-5-4 4-2-2-7 6" />
+                </svg>
+                <div class="space-y-1">
+                  <p class="font-serif italic text-lg text-ink">Foto belum diatur</p>
+                  <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-taupe">
+                    Isi EMBEDDED_PHOTO_SRC di kode
+                  </p>
+                </div>
+              </div>
+
+              <!-- Hardcoded Photo Preview -->
+              <img
+                id="photo-preview"
+                src=""
+                alt="Ini Easton Benedict"
+                class="hidden w-full h-full object-cover"
+              />
+            </div>
+
+            <!-- Static Caption -->
+            <figcaption id="photo-caption" class="mt-4 px-1 text-center font-serif italic text-[17px] text-taupe">
+              kenangan favorit, 2026
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Right Column: The Greeting Letter -->
+        <article class="lg:col-span-7 flex flex-col justify-between fade-in-delay">
+          <div>
+            <!-- Eyebrow -->
+            <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-oxblood mb-4">
+              UNTUK: EASTON BENEDICT
+            </p>
+
+            <!-- Large Editorial Display Headline -->
+            <h1 class="font-serif font-normal text-[2.85rem] sm:text-[3.6rem] md:text-[4.15rem] leading-[1.03] tracking-[-0.015em] text-ink">
+              Merry Xmas & Happy Holidays,<br />
+              <span class="italic text-ink/95">Easton.</span>
+            </h1>
+
+            <!-- Minimal decorative hairline -->
+            <div class="w-12 h-px bg-oxblood/70 my-7"></div>
+
+            <!-- Warm, Natural Indonesian Greeting Letter -->
+            <div class="space-y-5 font-serif text-[1.22rem] sm:text-[1.3rem] leading-[1.68] text-ink/90 max-w-[54ch]">
+              <p>
+                Semoga momen Natal dan liburan tahun ini datang dengan tenang dan membawa ruang untuk bernapas lebih lega. Di tengah riuh akhir tahun, aku harap kamu bisa benar-benar berhenti sejenak, duduk dengan nyaman, dan menikmati hal-hal kecil yang terasa hangat.
+              </p>
+              <p>
+                Terima kasih sudah hadir dan jadi bagian dari cerita yang baik selama ini. Selamat Natal untukmu dan orang-orang terdekatmu—semoga kesehatan selalu menyertai, pikiran tetap ringan, dan hari-hari ke depan dipenuhi momen yang layak diingat.
+              </p>
+              <p class="italic text-taupe">
+                Semoga tahun yang baru nanti memperlakukanmu dengan sangat baik.
+              </p>
+            </div>
+          </div>
+
+          <!-- Signature Block & Vintage Postmark -->
+          <footer class="mt-10 pt-7 border-t border-rule flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+            <div>
+              <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-taupe mb-2">
+                Dengan hangat,
+              </p>
+              <p class="font-serif italic text-[2.1rem] sm:text-[2.35rem] leading-none text-ink tracking-[-0.01em]">
+                Aussie La-Loreau
+              </p>
+            </div>
+
+            <!-- Subtle Circular SVG Postmark Stamp -->
+            <div class="postmark shrink-0 self-start sm:self-end" aria-label="Cap pos 25 Desember 2026">
+              <svg width="88" height="88" viewBox="0 0 100 100" class="text-oxblood">
+                <defs>
+                  <path id="postmark-top" d="M 16,50 A 34,34 0 1,1 84,50" />
+                  <path id="postmark-bottom" d="M 84,50 A 34,34 0 1,1 16,50" />
+                </defs>
+                <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="1.1" />
+                <circle cx="50" cy="50" r="39" fill="none" stroke="currentColor" stroke-width="0.65" stroke-dasharray="2 2" />
+                <text font-family="JetBrains Mono, monospace" font-size="7.2" fill="currentColor" letter-spacing="1.6">
+                  <textPath href="#postmark-top" startOffset="50%" text-anchor="middle">
+                    DEC 25 · 2026
+                  </textPath>
+                </text>
+                <text font-family="JetBrains Mono, monospace" font-size="6.4" fill="currentColor" letter-spacing="1.3">
+                  <textPath href="#postmark-bottom" startOffset="50%" text-anchor="middle">
+                    MERRY &amp; BRIGHT
+                  </textPath>
+                </text>
+                <line x1="28" y1="45" x2="72" y2="45" stroke="currentColor" stroke-width="0.7" />
+                <text x="50" y="52.5" text-anchor="middle" font-family="Cormorant Garamond, serif" font-style="italic" font-size="11" fill="currentColor">
+                  25.12.26
+                </text>
+                <line x1="28" y1="56.5" x2="72" y2="56.5" stroke="currentColor" stroke-width="0.7" />
+              </svg>
+            </div>
+          </footer>
+        </article>
+      </section>
+
+      <!-- Subtle Colophon Footer -->
+      <div class="mt-12 pt-4 border-t border-rule flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-mono text-[9.5px] uppercase tracking-[0.16em] text-taupe/75">
+        <span>Merry Xmas!</span>
+        <span>Happy Holiday - 2026</span>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ==========================================================
+      // 1. KONFIGURASI FOTO (ISI DI SINI — PENGUNJUNG TIDAK BISA UBAH)
+      // Contoh: './assets/easton.jpg', 'https://.../foto.jpg', atau 'data:image/jpeg;base64,...'
+      // ==========================================================
+      const EMBEDDED_PHOTO_SRC = 'easton.jpg';
+      const EMBEDDED_PHOTO_CAPTION = 'kenangan favorit, 2026';
+
+      const photoPreview = document.getElementById('photo-preview');
+      const photoPlaceholder = document.getElementById('photo-placeholder');
+      const photoCaption = document.getElementById('photo-caption');
+
+      if (photoCaption) {
+        photoCaption.textContent = EMBEDDED_PHOTO_CAPTION;
+      }
+
+      if (EMBEDDED_PHOTO_SRC && EMBEDDED_PHOTO_SRC.trim() !== '') {
+        photoPreview.src = EMBEDDED_PHOTO_SRC.trim();
+        photoPreview.onload = function () {
+          photoPreview.classList.remove('hidden');
+          photoPlaceholder.classList.add('hidden');
+        };
+        photoPreview.onerror = function () {
+          photoPreview.classList.add('hidden');
+          photoPlaceholder.classList.remove('hidden');
+        };
+      }
+
+      // ==========================================================
+      // 2. DARK / LIGHT THEME TOGGLE
+      // ==========================================================
+      const rootEl = document.documentElement;
+      const themeToggle = document.getElementById('theme-toggle');
+      const themeState = document.getElementById('theme-state');
+
+      function applyTheme(theme) {
+        const isDark = theme === 'dark';
+        rootEl.setAttribute('data-theme', isDark ? 'dark' : 'light');
+        themeToggle.setAttribute('aria-pressed', String(isDark));
+        themeState.textContent = isDark ? 'DARK' : 'LIGHT';
+        try {
+          localStorage.setItem('natal_theme_2026', theme);
+        } catch (_) {}
+      }
+
+      let savedTheme = 'light';
+      try {
+        savedTheme = localStorage.getItem('natal_theme_2026') || 'light';
+      } catch (_) {}
+      applyTheme(savedTheme);
+
+      themeToggle.addEventListener('click', () => {
+        const current = rootEl.getAttribute('data-theme');
+        applyTheme(current === 'dark' ? 'light' : 'dark');
+      });
+
+      // ==========================================================
+      // 3. BACKSOUND JINGLE BELLS (WEB AUDIO API SYNTHESIZER)
+      // ==========================================================
+      const musicToggle = document.getElementById('music-toggle');
+      const musicState = document.getElementById('music-state');
+
+      // Frekuensi not (Hz)
+      const NOTE = {
+        E4: 329.63,
+        G4: 392.00,
+        A4: 440.00,
+        B4: 493.88,
+        C5: 523.25,
+        D5: 587.33,
+        E5: 659.25,
+        F5: 698.46,
+        G5: 783.99,
+      };
+
+      // Melodi "Jingle Bells" (durasi dalam ketukan / beat)
+      const JINGLE_BELLS_MELODY = [
+        [NOTE.E5, 1], [NOTE.E5, 1], [NOTE.E5, 2],
+        [NOTE.E5, 1], [NOTE.E5, 1], [NOTE.E5, 2],
+        [NOTE.E5, 1], [NOTE.G5, 1], [NOTE.C5, 1.5], [NOTE.D5, 0.5],
+        [NOTE.E5, 4],
+
+        [NOTE.F5, 1], [NOTE.F5, 1], [NOTE.F5, 1.5], [NOTE.F5, 0.5],
+        [NOTE.F5, 1], [NOTE.E5, 1], [NOTE.E5, 1], [NOTE.E5, 0.5], [NOTE.E5, 0.5],
+        [NOTE.E5, 1], [NOTE.D5, 1], [NOTE.D5, 1], [NOTE.E5, 1],
+        [NOTE.D5, 2], [NOTE.G5, 2],
+
+        [NOTE.E5, 1], [NOTE.E5, 1], [NOTE.E5, 2],
+        [NOTE.E5, 1], [NOTE.E5, 1], [NOTE.E5, 2],
+        [NOTE.E5, 1], [NOTE.G5, 1], [NOTE.C5, 1.5], [NOTE.D5, 0.5],
+        [NOTE.E5, 4],
+
+        [NOTE.F5, 1], [NOTE.F5, 1], [NOTE.F5, 1.5], [NOTE.F5, 0.5],
+        [NOTE.F5, 1], [NOTE.E5, 1], [NOTE.E5, 1], [NOTE.E5, 0.5], [NOTE.E5, 0.5],
+        [NOTE.G5, 1], [NOTE.G5, 1], [NOTE.F5, 1], [NOTE.D5, 1],
+        [NOTE.C5, 4],
+      ];
+
+      const BEAT_SEC = 0.34;
+      let audioCtx = null;
+      let masterGain = null;
+      let musicPlaying = false;
+      let noteIndex = 0;
+      let nextNoteTimer = null;
+
+      function ensureAudioContext() {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return false;
+          audioCtx = new AudioContextClass();
+          masterGain = audioCtx.createGain();
+          masterGain.gain.value = 0.08; // lembut sebagai backsound
+          masterGain.connect(audioCtx.destination);
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return true;
+      }
+
+      function playBellNote(freq, durationBeats) {
+        if (!audioCtx || !masterGain || !musicPlaying) return;
+        const now = audioCtx.currentTime;
+        const dur = durationBeats * BEAT_SEC;
+
+        // Nada dasar (triangle + sine lembut seperti music box/lonceng)
+        const osc1 = audioCtx.createOscillator();
+        const osc2 = audioCtx.createOscillator();
+        const env = audioCtx.createGain();
+
+        osc1.type = 'triangle';
+        osc1.frequency.setValueAtTime(freq, now);
+
+        osc2.type = 'sine';
+        osc2.frequency.setValueAtTime(freq * 2, now);
+
+        const overtoneGain = audioCtx.createGain();
+        overtoneGain.gain.setValueAtTime(0.14, now);
+
+        env.gain.setValueAtTime(0.0001, now);
+        env.gain.linearRampToValueAtTime(0.75, now + 0.02);
+        env.gain.exponentialRampToValueAtTime(0.001, now + Math.max(0.12, dur * 0.96));
+
+        osc1.connect(env);
+        osc2.connect(overtoneGain);
+        overtoneGain.connect(env);
+        env.connect(masterGain);
+
+        osc1.start(now);
+        osc2.start(now);
+        osc1.stop(now + dur);
+        osc2.stop(now + dur);
+      }
+
+      function scheduleMelodyLoop() {
+        if (!musicPlaying) return;
+        const [freq, beats] = JINGLE_BELLS_MELODY[noteIndex];
+        playBellNote(freq, beats);
+        noteIndex = (noteIndex + 1) % JINGLE_BELLS_MELODY.length;
+        nextNoteTimer = setTimeout(scheduleMelodyLoop, beats * BEAT_SEC * 1000);
+      }
+
+      function setMusic(play) {
+        if (play) {
+          if (!ensureAudioContext()) return;
+          musicPlaying = true;
+          musicToggle.setAttribute('aria-pressed', 'true');
+          musicState.textContent = 'ON';
+          clearTimeout(nextNoteTimer);
+          scheduleMelodyLoop();
+        } else {
+          musicPlaying = false;
+          musicToggle.setAttribute('aria-pressed', 'false');
+          musicState.textContent = 'OFF';
+          clearTimeout(nextNoteTimer);
+        }
+      }
+
+      musicToggle.addEventListener('click', () => {
+        setMusic(!musicPlaying);
+      });
+
+      // Coba putar otomatis pada interaksi pertama jika user belum menekan tombol
+      function unlockAutoMusicOnce() {
+        if (!musicPlaying && musicToggle.dataset.userMuted !== 'true') {
+          setMusic(true);
+        }
+        window.removeEventListener('pointerdown', unlockAutoMusicOnce);
+        window.removeEventListener('keydown', unlockAutoMusicOnce);
+      }
+      window.addEventListener('pointerdown', unlockAutoMusicOnce, { once: true });
+      window.addEventListener('keydown', unlockAutoMusicOnce, { once: true });
+
+      // ==========================================================
+      // 4. PRINT CARD
+      // ==========================================================
+      document.getElementById('print-btn').addEventListener('click', () => {
+        window.print();
+      });
+
+      // ==========================================================
+      // 5. MINIMAL OPTIONAL FALLING SNOW
+      // ==========================================================
+      const snowToggle = document.getElementById('snow-toggle');
+      const snowState = document.getElementById('snow-state');
+      const canvas = document.getElementById('snow-canvas');
+      const ctx = canvas.getContext('2d');
+
+      let snowActive = false;
+      let animationId = null;
+      let flakes = [];
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+
+      function createFlakes() {
+        const count = Math.min(48, Math.floor((window.innerWidth * window.innerHeight) / 28000));
+        flakes = Array.from({ length: count }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 1.9 + 0.7,
+          speedY: Math.random() * 0.45 + 0.22,
+          drift: Math.random() * 0.35 - 0.175,
+          alpha: Math.random() * 0.45 + 0.35,
+          wobble: Math.random() * Math.PI * 2,
+        }));
+      }
+
+      function drawSnow() {
+        if (!snowActive) return;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        const rgb = getComputedStyle(rootEl).getPropertyValue('--snow-color').trim() || '255, 252, 245';
+
+        for (let i = 0; i < flakes.length; i++) {
+          const f = flakes[i];
+          f.wobble += 0.008;
+          f.x += f.drift + Math.sin(f.wobble) * 0.18;
+          f.y += f.speedY;
+
+          if (f.y > canvas.height + 6) {
+            f.y = -6;
+            f.x = Math.random() * canvas.width;
+          }
+          if (f.x > canvas.width + 6) f.x = -6;
+          if (f.x < -6) f.x = canvas.width + 6;
+
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${rgb}, ${f.alpha})`;
+          ctx.fill();
+        }
+
+        animationId = requestAnimationFrame(drawSnow);
+      }
+
+      function setSnow(enabled) {
+        snowActive = enabled;
+        snowToggle.setAttribute('aria-pressed', String(enabled));
+        snowState.textContent = enabled ? 'ON' : 'OFF';
+        canvas.classList.toggle('is-active', enabled);
+
+        if (enabled) {
+          resizeCanvas();
+          if (flakes.length === 0) createFlakes();
+          cancelAnimationFrame(animationId);
+          drawSnow();
+        } else {
+          cancelAnimationFrame(animationId);
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+
+      snowToggle.addEventListener('click', () => setSnow(!snowActive));
+
+      window.addEventListener('resize', () => {
+        if (snowActive) {
+          resizeCanvas();
+          createFlakes();
+        }
+      });
+
+      window.addEventListener('load', () => {
+        resizeCanvas();
+      });
+    })();
+  </script>
+</body>
+</html>
